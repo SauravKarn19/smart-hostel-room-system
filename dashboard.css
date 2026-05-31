@@ -1,0 +1,831 @@
+/* ===== GLOBAL ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0b0f14;
+  font-family: 'Orbitron', sans-serif;
+  color: #c084fc; /* purplish neon text */
+}
+
+/* ===== DASHBOARD GRID ===== */
+.dashboard {
+  display: grid;
+  grid-template-columns: 20% 60% 20%;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* ===== LEFT SIDEBAR ===== */
+.sidebar {
+  background: linear-gradient(180deg, #0c0f1f, #070814);
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid rgba(168, 85, 247, 0.3); /* purplish neon border */
+}
+
+/* Sections */
+.sidebar-section {
+  margin-bottom: 22px;
+}
+
+.sidebar-section p {
+  margin: 6px 0;
+  font-size: 0.8rem;
+  color: #d8b4fe; /* lighter neon purple */
+}
+
+.sidebar-section span {
+  opacity: 0.7;
+  color: #a855f7;
+}
+
+/* Brand */
+.brand h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  letter-spacing: 0.15em;
+  color: #a855f7;
+  text-shadow: 0 0 6px #c084fc, 0 0 10px #a855f7;
+}
+
+.brand p {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: #c084fc;
+  opacity: 0.8;
+}
+
+.divider {
+  height: 1px;
+  margin-top: 14px;
+  background: rgba(168, 85, 247, 0.3);
+}
+
+/* Sensors */
+.sensors .sensor-item {
+  background: rgba(168, 85, 247, 0.05);
+  padding: 8px 10px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  font-size: 0.75rem;
+  color: #e0c6ff;
+  text-shadow: 0 0 3px #a855f7;
+}
+
+/* Controls */
+.controls button {
+  width: 100%;
+  background: #11122a;
+  border: 1px solid rgba(168, 85, 247, 0.5);
+  color: #c084fc;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  box-shadow: 0 0 5px #a855f7, 0 0 10px #c084fc;
+}
+
+.controls button:hover {
+  background: rgba(168, 85, 247, 0.1);
+  box-shadow: 0 0 10px #a855f7, 0 0 20px #c084fc;
+}
+
+/* Footer */
+.sidebar-footer {
+  font-size: 0.65rem;
+  opacity: 0.7;
+  color: #d8b4fe;
+  border-top: 1px solid rgba(168, 85, 247, 0.3);
+  padding-top: 12px;
+}
+
+/* ===== CENTER PANEL ===== */
+.center-panel {
+  padding: 24px;
+  overflow-y: auto;
+  background: radial-gradient(circle at top, #101621, #070b11);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: #d8b4fe;
+}
+
+/* Status Bar */
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0f1522;
+  padding: 14px 18px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  color: #c084fc;
+  box-shadow: 0 0 8px #a855f7, 0 0 15px #c084fc;
+}
+
+.status.normal {
+  color: #00ff9c; /* keep green for normal, optional */
+}
+
+/* Sensor Grid */
+.sensor-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.sensor-card {
+  background: linear-gradient(145deg, #11192a, #0a0f1a);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 0 4px #a855f7, 0 0 12px #c084fc;
+  color: #e0c6ff;
+}
+
+.sensor-card h3 {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.9;
+  color: #a855f7;
+}
+
+.sensor-value {
+  font-size: 2.2rem;
+  margin: 10px 0 4px;
+  font-weight: 700;
+  color: #c084fc;
+  text-shadow: 0 0 4px #a855f7;
+}
+
+.sensor-value span {
+  font-size: 1rem;
+  opacity: 0.7;
+  color: #d8b4fe;
+}
+
+.sensor-state {
+  font-size: 0.75rem;
+}
+
+.sensor-state.stable {
+  color: #00ff9c;
+}
+
+.sensor-state.warning {
+  color: #ffb84d;
+}
+
+.sensor-state.secure {
+  color: #4da6ff;
+}
+
+/* Alerts */
+.alerts {
+  background: #0f1522;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 0 5px #a855f7, 0 0 12px #c084fc;
+}
+
+.alerts h2 {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  color: #a855f7;
+}
+
+.alerts ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.alerts li {
+  font-size: 0.75rem;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+  color: #d8b4fe;
+}
+.sensor-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(168, 85, 247, 0.05);
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  color: #e0c6ff;
+  text-shadow: 0 0 3px #a855f7;
+}
+
+.sensor-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* ===== EMOJIS & CARD TITLE STYLING ===== */
+.sensor-card h3 {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.85;
+  display: flex;
+  align-items: center;
+  gap: 6px; /* space between emoji and text */
+  color: #c792ff; /* nice purple vibe */
+  text-shadow: 0 0 6px rgba(199, 146, 255, 0.5);
+}
+
+/* ===== SENSOR VALUE PULSE ANIMATION ===== */
+.sensor-value {
+  font-size: 2.2rem;
+  margin: 10px 0 4px;
+  font-weight: 700;
+  display: inline-block;
+  animation: pulse 2s infinite;
+}
+
+.sensor-value span {
+  font-size: 1rem;
+  opacity: 0.7;
+}
+
+/* Pulse animation */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* Align emojis in sidebar sensor items */
+.sensors .sensor-item {
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ===== RIGHT PANEL ===== */
+.right-panel {
+  background: radial-gradient(circle at top, #101621, #070b11);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+  position: relative;
+  align-items: center; /* centers all direct children horizontally */
+  overflow-y: auto;
+}
+
+/* ===== DARK/LIGHT MODE TOGGLE ===== */
+.mode-toggle-panel {
+  display: flex;
+  justify-content: center; /* center horizontally */
+  align-items: center;
+  gap: 8px;
+  font-size: 1.2rem; /* emoji size */
+  margin-bottom: 15px;
+}
+
+/* Toggle switch container */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 20px;
+}
+
+/* Hide default checkbox */
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Slider background */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #555;
+  transition: 0.4s;
+  border-radius: 20px;
+}
+
+/* Slider knob */
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 2px;
+  bottom: 2px;
+  background-color: #fff;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+/* Checked state */
+input:checked + .slider {
+  background-color: #0ff;
+}
+
+input:checked + .slider:before {
+  transform: translateX(20px);
+  background-color: #0b0f14;
+}
+
+/* ===== RIGHT PANEL SECTIONS ===== */
+.right-section {
+  background: linear-gradient(145deg, #11192a, #0a0f1a);
+  border-radius: 12px;
+  padding: 16px;
+  width: 100%; /* full width inside panel */
+  box-shadow: 0 0 0 1px rgba(0, 255, 200, 0.06);
+}
+
+/* Section headings with emojis via pseudo-element */
+.right-section h3 {
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Add emojis */
+.right-section.camera h3::before { content: "📷"; }
+.right-section.security-alerts h3::before { content: "🚨"; }
+.right-section.quick-controls h3::before { content: "⚡"; }
+
+/* Camera feed */
+.camera-feed {
+  background: #0f1522;
+  border-radius: 10px;
+  padding: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.camera-feed img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+/* Security alerts */
+.security-alerts ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.security-alerts li {
+  font-size: 0.75rem;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: #d8b4fe;
+}
+
+/* Quick controls buttons */
+.quick-controls button {
+  width: 100%;
+  background: #11192a;
+  border: 1px solid rgba(0, 255, 200, 0.15);
+  color: #e6e6e6;
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.quick-controls button:hover {
+  background: rgba(0, 255, 200, 0.08);
+}
+
+/* Add emojis inside quick control buttons */
+.quick-controls button:nth-child(1)::before { content: "💡"; }
+.quick-controls button:nth-child(2)::before { content: "🌀"; }
+.quick-controls button:nth-child(3)::before { content: "🔔"; }
+
+/* Timestamp for camera */
+.timestamp {
+  font-size: 0.7rem;
+  opacity: 0.6;
+  text-align: right;
+}
+
+/* Emoji inside toggle */
+.mode-emoji {
+  font-size: 1.3rem;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  display: inline-block;
+}
+
+/* Optional: small bounce effect when switching */
+.mode-emoji.switching {
+  transform: rotateY(180deg) scale(1.2);
+  opacity: 0.7;
+}
+body, .sidebar, .center-panel, .right-panel, .sensor-card, .alerts {
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* ===== DARK MODE ===== */
+body.dark-mode {
+  background: #e6e6e6; /* lighter page background */
+  color: #0b0f14; /* darker text */
+}
+
+body.dark-mode .sidebar {
+  background: linear-gradient(180deg, #f0f0f0, #e0e0e0);
+  color: #0b0f14;
+  border-right: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+body.dark-mode .center-panel {
+  background: radial-gradient(circle at top, #f9f9f9, #eaeaea);
+  color: #0b0f14;
+}
+
+body.dark-mode .right-panel {
+  background: radial-gradient(circle at top, #f9f9f9, #eaeaea);
+  color: #0b0f14;
+}
+
+body.dark-mode .sensor-card,
+body.dark-mode .alerts,
+body.dark-mode .right-section {
+  background: #ffffff;
+  color: #0b0f14;
+}
+
+body.dark-mode .controls button,
+body.dark-mode .quick-controls button {
+  background: #e0e0e0;
+  color: #0b0f14;
+  border: 1px solid rgba(168, 85, 247, 0.5);
+}
+/* ===== LIGHT MODE ===== */
+body.light-mode {
+  background: #f5f5f5;       /* light neutral background */
+  color: #1a1a1a;            /* dark text for readability */
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* ===== SIDEBAR ===== */
+body.light-mode .sidebar {
+  background: #ffffff;
+  color: #1a1a1a;
+  border-right: 1px solid rgba(0,0,0,0.1);
+}
+
+/* Sidebar sections text */
+body.light-mode .sidebar .sidebar-section p,
+body.light-mode .sidebar .sidebar-section span,
+body.light-mode .sidebar .brand h2,
+body.light-mode .sidebar .brand p {
+  color: #1a1a1a;
+  opacity: 1;
+  text-shadow: none;
+}
+
+/* Divider */
+body.light-mode .sidebar .divider {
+  background: rgba(0,0,0,0.1);
+}
+
+/* Sensors */
+body.light-mode .sidebar .sensors .sensor-item {
+  background: #f0f0f0;
+  color: #1a1a1a;
+  text-shadow: none;
+}
+
+/* Controls buttons */
+body.light-mode .sidebar .controls button {
+  background: #e0e0e0;
+  color: #1a1a1a;
+  border: 1px solid rgba(0,0,0,0.2);
+  box-shadow: none;
+}
+
+body.light-mode .sidebar .controls button:hover {
+  background: #dcdcdc;
+}
+
+/* Sidebar footer */
+body.light-mode .sidebar-footer p {
+  color: #1a1a1a;
+  opacity: 1;
+  text-shadow: none;
+}
+
+/* ===== CENTER PANEL ===== */
+body.light-mode .center-panel {
+  background: #fafafa;
+  color: #1a1a1a;
+}
+
+body.light-mode .sensor-card,
+body.light-mode .alerts {
+  background: #f0f0f0;
+  color: #1a1a1a;
+  box-shadow: 0 0 6px rgba(0,0,0,0.1);
+  text-shadow: none;
+}
+
+/* Sensor values */
+body.light-mode .sensor-value {
+  color: #000000;
+  text-shadow: none;
+}
+
+/* Alerts / System Events */
+body.light-mode .alerts ul,
+body.light-mode .alerts li {
+  background: #f9f9f9;
+  color: #1a1a1a;
+  text-shadow: none;
+  border-color: rgba(0,0,0,0.1);
+}
+
+/* ===== RIGHT PANEL ===== */
+body.light-mode .right-panel {
+  background: #fafafa;
+  color: #1a1a1a;
+}
+
+body.light-mode .right-panel .right-section {
+  background: #ffffff;
+  color: #1a1a1a;
+  box-shadow: 0 0 6px rgba(0,0,0,0.1);
+}
+
+/* Right panel security alerts subtext */
+body.light-mode .right-panel .security-alerts li {
+  color: #1a1a1a;
+  opacity: 1;
+  text-shadow: none;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+/* Right panel camera timestamp */
+body.light-mode .right-panel .timestamp {
+  color: #555;
+  opacity: 1;
+}
+
+/* Quick Controls buttons */
+body.light-mode .right-panel .quick-controls button {
+  color: #1a1a1a;
+  border: 1px solid rgba(0,0,0,0.2);
+  background: #eaeaea;
+}
+
+body.light-mode .right-panel .quick-controls button:hover {
+  background: #dcdcdc;
+  box-shadow: none;
+}
+
+/* Dark/Light toggle emoji */
+body.light-mode .mode-emoji {
+  color: #1a1a1a;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 20% 60% 20%;
+  height: 100vh;      /* full viewport height */
+  width: 100vw;
+  overflow: hidden;   /* prevent dashboard itself from scrolling */
+}
+
+/* Make left & right fixed height & scrollable if content overflows */
+.sidebar,
+.right-panel {
+  height: 100vh;
+  overflow-y: auto;   /* optional, only if content is tall */
+}
+
+/* Only center panel scrolls */
+.center-panel {
+  height: 100vh;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  background: radial-gradient(circle at top, #101621, #070b11);
+}
+
+.center-panel {
+  padding: 24px;
+  overflow-y: auto;   /* this makes only the center scrollable */
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  height: 100vh;      /* full height for proper scroll */
+}
+
+/* Bottom panel */
+.bottom-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* First row: Temp & Humidity side by side */
+.graphs-row {
+  display: flex;
+  gap: 20px;
+}
+
+.graphs-row .graph-card {
+  flex: 1;               /* each card takes half the width */
+  background: linear-gradient(145deg, #11192a, #0a0f1a);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 0 5px #a855f7, 0 0 12px #c084fc;
+}
+
+/* Second row: Air Quality + Mini Stats */
+.second-row {
+  display: flex;
+  gap: 20px;
+}
+
+/* Air Quality graph takes half */
+.second-row .graph-card {
+  flex: 1;
+  background: linear-gradient(145deg, #11192a, #0a0f1a);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 0 5px #a855f7, 0 0 12px #c084fc;
+}
+
+/* Mini Stats container takes half */
+.mini-stats-container {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Mini cards inside container */
+.mini-stats-container .mini-card {
+  flex: 1 1 calc(50% - 12px); /* two per row */
+  background: linear-gradient(145deg, #11192a, #0a0f1a);
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+  box-shadow: 0 0 5px #a855f7, 0 0 12px #c084fc;
+}
+
+/* Graph cards container */
+.graph-card {
+  background: #11192a;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 0 5px rgba(168,85,247,0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;           /* Take full width of parent for mobile */
+  max-width: 300px;      /* Limit max width */
+  margin-bottom: 16px;
+}
+
+/* Graph canvas */
+.graph-card canvas {
+  width: 100% !important;
+  height: 150px !important; /* smaller height */
+}
+/* ===== BOTTOM PANEL LIGHT MODE ===== */
+body.light-mode .bottom-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Top row: Temperature & Humidity graphs */
+body.light-mode .graphs-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+body.light-mode .graphs-row .graph-card {
+  flex: 1 1 45%;               /* half width each */
+  background: #ffffff;          /* light card background */
+  color: #1a1a1a;              /* dark text */
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 0 6px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Bottom row: Air Quality + Mini Stats */
+body.light-mode .second-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Air Quality graph */
+body.light-mode .second-row .graph-card {
+  flex: 1 1 45%;
+  background: #ffffff;          /* light card */
+  color: #1a1a1a;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 0 6px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Mini Stats container */
+body.light-mode .mini-stats-container {
+  flex: 1 1 45%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Mini cards inside container */
+body.light-mode .mini-stats-container .mini-card {
+  flex: 1 1 calc(50% - 12px); /* 2 per row */
+  background: #ffffff;
+  color: #1a1a1a;
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+body.light-mode .mini-stats-container .mini-card h4 {
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+body.light-mode .mini-stats-container .mini-card p {
+  font-weight: bold;
+}
+
+/* ===== STATUS BAR LIGHT MODE ===== */
+body.light-mode .center-panel .status-bar {
+  background: #f0f0f0;   /* light background */
+  color: #1a1a1a;        /* dark text */
+  box-shadow: 0 0 4px rgba(0,0,0,0.1); /* optional subtle shadow */
+}
+/* ===== STATUS / SENSOR STATE LIGHT MODE ===== */
+body.light-mode .status.normal,
+body.light-mode .sensor-state.stable,
+body.light-mode .sensor-state.normal {
+  color: #2e7d32; /* darker green for readability */
+}
+
+.graphs-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;       /* allows wrapping if screen is narrow */
+}
+
+/* Top row: Temperature & Humidity graphs */
+.graphs-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;          /* allow wrapping on very narrow screens */
+}
+
+/* Only top two graph cards */
+.graphs-row .graph-card {
+  flex: 1 1 0;             /* grow and shrink equally */
+  min-width: 200px;        /* don’t get too small */
+  max-width: 100%;          /* remove the old max-width: 300px */
+  margin-bottom: 16px;
+  background: linear-gradient(145deg, #11192a, #0a0f1a);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 0 5px #a855f7, 0 0 12px #c084fc;
+}

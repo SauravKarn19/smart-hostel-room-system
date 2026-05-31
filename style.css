@@ -1,0 +1,136 @@
+/* Body */
+body {
+  margin: 0;
+  padding: 0;
+  background: #0a0a0a;
+  color: #00f0ff;
+  font-family: 'Orbitron', sans-serif; /* modern/futuristic font for all text */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Landing container */
+.landing {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 700px;
+  padding: 0 20px;
+}
+
+#projectName {
+  font-size: 4rem;
+  font-weight: 900;
+  color: #a855f7;
+  text-shadow: 0 0 4px #a855f7, 0 0 8px #a855f7;
+  border-right: 2px solid #a855f7; /* blinking cursor */
+  overflow: visible;               /* allow full title to show */
+  animation: cursorBlink 0.8s infinite;
+  margin-bottom: 1rem;
+  white-space: normal;             /* allow wrapping */
+  text-align: center;              /* center align multi-line text */
+}
+
+/* Cursor blink */
+@keyframes cursorBlink {
+  0%, 50%, 100% { border-color: #a855f7; }
+  25%, 75% { border-color: transparent; }
+}
+
+/* Project Description */
+#projectDescription {
+  font-family: 'Orbitron', sans-serif;       /* match title */
+  font-size: 1.5rem;                         /* readable size */
+  color: #c084fc;                             /* neon purple shade */
+  line-height: 1.8;
+  text-align: center;
+  max-width: 700px;
+  margin: 1rem auto 2rem auto;
+}
+
+/* Staggered fade-up for each line */
+#projectDescription span {
+  display: block;
+  opacity: 0;
+  transform: translateY(15px);
+  font-weight: 500;
+  animation: fadeUp 0.8s forwards;
+}
+
+/* Different delays for staggered effect */
+#projectDescription span:nth-child(1) { animation-delay: 0.5s; }
+#projectDescription span:nth-child(2) { animation-delay: 0.9s; }
+#projectDescription span:nth-child(3) { animation-delay: 1.3s; }
+#projectDescription span:nth-child(4) { animation-delay: 1.7s; }
+#projectDescription span:nth-child(5) { animation-delay: 2.1s; }
+
+/* Fade-up keyframes */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Enter Dashboard Button */
+#enterBtn {
+  font-family: 'Orbitron', sans-serif;
+  padding: 1rem 2.5rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #a855f7;                          /* neon purple text */
+  background: transparent;
+  border: 2px solid #a855f7;               /* neon border */
+  border-radius: 12px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 0 10px #a855f7, 0 0 20px #c084fc;
+  transition: all 0.3s ease;
+  animation: neonPulse 1.5s infinite alternate;
+}
+
+/* Neon glow hover */
+#enterBtn:hover {
+  color: #0a0a0a;
+  background: #a855f7;
+  box-shadow: 0 0 15px #a855f7, 0 0 40px #c084fc, 0 0 70px #c084fc;
+  transform: scale(1.05);
+}
+
+/* Neon pulse keyframes */
+@keyframes neonPulse {
+  0% {
+    box-shadow: 0 0 10px #a855f7, 0 0 20px #c084fc;
+  }
+  50% {
+    box-shadow: 0 0 20px #a855f7, 0 0 40px #c084fc;
+  }
+  100% {
+    box-shadow: 0 0 10px #a855f7, 0 0 20px #c084fc;
+  }
+}
+
+#bgParticles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0; /* behind landing content */
+  background: #0a0a0a; /* base dark color */
+}
+
+.landing {
+  position: relative;
+  z-index: 1; /* above particles */
+}
+
